@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #080b12;
+  --surface: #0d1120;
+  --surface-2: #141928;
+  --surface-3: #1c2236;
+  --border: #1e2740;
+  --border-2: #283352;
+  --text: #dce4f5;
+  --text-muted: #7485a8;
+  --text-subtle: #455070;
+  --accent: #7c6af5;
+  --accent-2: #9d8fff;
+  --accent-dim: rgba(124,106,245,0.12);
+  --green: #0fd984;
+  --green-dim: rgba(15,217,132,0.12);
+  --red: #f04f4f;
+  --red-dim: rgba(240,79,79,0.12);
+  --amber: #f59e0b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-syne), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Numbers + data use monospace */
+.mono { font-family: var(--font-dm-mono), monospace; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-in { animation: fadeIn 0.3s ease-out both; }
+.animate-in > * { animation: fadeIn 0.3s ease-out both; }
+.animate-in > *:nth-child(1) { animation-delay: 0ms; }
+.animate-in > *:nth-child(2) { animation-delay: 60ms; }
+.animate-in > *:nth-child(3) { animation-delay: 120ms; }
+.animate-in > *:nth-child(4) { animation-delay: 180ms; }
+.animate-in > *:nth-child(5) { animation-delay: 240ms; }
